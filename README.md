@@ -4,6 +4,9 @@ Docker container for [clrmame](https://mamedev.emulab.it/clrmamepro/) — the mo
 
 The web UI and VNC infrastructure is provided by the excellent [jlesage/baseimage-gui](https://github.com/jlesage/docker-baseimage-gui).
 
+****NOTE***
+This was created with the help of Claude AI to help me learn how to code and how to use Github. This is not intended to be used by anyone but myself. If you choose to do so, it's at your own risk.
+
 ---
 
 ## Why clrmame over clrmamepro?
