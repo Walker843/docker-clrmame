@@ -13,8 +13,6 @@ This was created with the help of Claude AI to help me learn how to code and how
 
 clrmame is a ground-up rewrite of clrmamepro by the same author (Roman Scherzer) with several advantages:
 
-- Native Linux binary — no Wine emulation layer needed
-- Much smaller Docker image (under 300MB vs ~1.7GB for clrmamepro)
 - Significantly faster DAT file loading
 - CHD rebuilding support
 - Better merge mode handling
