@@ -24,7 +24,7 @@ RUN apt-get update && \
     cat /VERSIONS && \
     # Install clrmame
     mkdir -p /opt/clrmame && \
-    curl -fsSL -o /tmp/clrmame.zip "https://mamedev.emulab.it/clrmamepro/binaries/$(basename "$CLRMAME_LATEST")" && \
+    curl -fsSL -o /tmp/clrmame.zip "https://mamedev.emulab.it/clrmamepro/$CLRMAME_LATEST" && \
     unzip /tmp/clrmame.zip -d /opt/clrmame/ && \
     # Make wrapper.sh executable if present
     [ -f /opt/clrmame/wrapper.sh ] && chmod +x /opt/clrmame/wrapper.sh || true && \
