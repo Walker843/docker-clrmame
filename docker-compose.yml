@@ -1,0 +1,19 @@
+services:
+  clrmame:
+    image: ghcr.io/walker843/docker-clrmame:latest
+    container_name: clrmame
+    restart: unless-stopped
+    ports:
+      - "5800:5800"   # Web UI
+      - "5900:5900"   # VNC (optional)
+    environment:
+      - PUID=1000
+      - PGID=1000
+      # - VNC_PASSWORD=changeme
+      # - DISPLAY_WIDTH=1280
+      # - DISPLAY_HEIGHT=768
+    volumes:
+      - /path/to/appdata/clrmame/settings:/opt/clrmame/settings
+      - /path/to/appdata/clrmame/backup:/opt/clrmame/backup
+      - /path/to/appdata/clrmame/datfiles:/opt/clrmame/datfiles
+      - /path/to/roms:/mnt/roms
