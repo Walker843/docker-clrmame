@@ -13,7 +13,13 @@ services:
       # - DISPLAY_WIDTH=1280
       # - DISPLAY_HEIGHT=768
     volumes:
-      - /path/to/appdata/clrmame/settings:/opt/clrmame/settings
       - /path/to/appdata/clrmame/backup:/opt/clrmame/backup
       - /path/to/appdata/clrmame/datfiles:/opt/clrmame/datfiles
+      - /path/to/appdata/clrmame/dir2dat:/opt/clrmame/dir2dat
+      - /path/to/appdata/clrmame/downloads:/opt/clrmame/downloads
+      - /path/to/appdata/clrmame/fastscans:/opt/clrmame/fastscans
+      - /path/to/appdata/clrmame/headers:/opt/clrmame/headers
+      - /path/to/appdata/clrmame/logs:/opt/clrmame/logs
+      - /path/to/appdata/clrmame/scans:/opt/clrmame/scans
+      - /path/to/appdata/clrmame/settings:/opt/clrmame/settings
       - /path/to/roms:/mnt/roms
