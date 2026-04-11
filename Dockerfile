@@ -1,15 +1,21 @@
 # clrmame Docker container
 # Based on jlesage/baseimage-gui v4 (Ubuntu 24.04)
-# clrmame is a native Linux binary - no Wine required
+# Wine is used to run the Windows binary on Linux
 
 FROM jlesage/baseimage-gui:ubuntu-24.04-v4
 
-# Install dependencies
-RUN apt-get update && \
+# Enable 32-bit architecture support and install Wine + dependencies
+RUN dpkg --add-architecture i386 && \
+    apt-get update && \
     apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
+        p7zip-full \
         unzip \
+        wine \
+        wine32 \
+        wine64 \
+        zip \
     && \
     # Find and install the latest clrmame binary
     CLRMAME_LATEST=$( \
@@ -27,8 +33,8 @@ RUN apt-get update && \
     mkdir -p /opt/clrmame && \
     curl -fsSL -o /tmp/clrmame.zip "https://mamedev.emulab.it/clrmamepro/$CLRMAME_LATEST" && \
     unzip /tmp/clrmame.zip -d /opt/clrmame/ && \
-    # Make wrapper.sh executable if present
-    [ -f /opt/clrmame/wrapper.sh ] && chmod +x /opt/clrmame/wrapper.sh || true && \
+    # Make wrapper.sh executable
+    { [ -f /opt/clrmame/wrapper.sh ] && chmod +x /opt/clrmame/wrapper.sh || true; } && \
     # Set correct ownership and permissions
     chown -R 1000:1000 /opt/clrmame && \
     chmod -R 755 /opt/clrmame && \
