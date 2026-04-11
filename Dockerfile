@@ -14,7 +14,9 @@ RUN apt-get update && \
     # Find and install the latest clrmame binary
     CLRMAME_LATEST=$( \
         curl -fsSL https://mamedev.emulab.it/clrmamepro/ | \
-        grep -o 'binaries/clrmame_v[^"]*\.zip' | \
+        grep -o 'href="binaries/clrmame_v[0-9][0-9][0-9]\.zip"' | \
+        grep -o 'binaries/clrmame_v[0-9][0-9][0-9]\.zip' | \
+        sort -r | \
         head -1 \
     ) && \
     echo "Installing clrmame: $CLRMAME_LATEST" && \
