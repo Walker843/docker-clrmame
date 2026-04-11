@@ -12,7 +12,7 @@ RUN apt-get update && \
         unzip \
     && \
     # Find and install the latest clrmame binary
-CLRMAME_LATEST=$( \
+    CLRMAME_LATEST=$( \
         curl -fsSL https://mamedev.emulab.it/clrmamepro/ | \
         sed -n 's/.*href="\([^"]*binaries\/clrmame_v[^"]*\.zip\)".*/\1/p' | \
         sort -r | \
