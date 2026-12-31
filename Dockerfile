@@ -1,18 +1,18 @@
 name: Build and Publish Docker Image
 
 on:
-  # Build on every push to master
+  # Build on every push to main
   push:
     branches:
-      - master
+      - main
     paths-ignore:
       - '**.md'
 
-  # Run the CLRMamePro version check on a schedule (daily at 6 AM UTC)
+  # Run the clrmame version check on a schedule (daily at 6 AM UTC)
   schedule:
     - cron: '0 6 * * *'
     # Weekly rebuild (Mondays) to pick up base image and Ubuntu updates
-    - cron: '43 7 * * 1'
+    - cron: '23 7 * * 1'
 
   # Allow manual trigger from the Actions tab
   workflow_dispatch:
@@ -23,7 +23,7 @@ env:
 
 jobs:
   check-for-update:
-    name: Check if CLRMamePro has a new version
+    name: Check if clrmame has a new version
     runs-on: ubuntu-latest
     outputs:
       should_build: ${{ steps.version_check.outputs.should_build }}
@@ -32,24 +32,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5.0.0
 
-      - name: Fetch latest CLRMamePro version
+      - name: Fetch latest clrmame version
         id: version_check
         run: |
-          # Scrape the latest 64-bit zip filename from the CLRMamePro site
           LATEST_FILE=$(curl -fsSL https://mamedev.emulab.it/clrmamepro/ \
-            | sed -n 's/.*href="\([^"]*binaries\/cmp[^"]*_64\.zip\)".*/\1/p' \
+            | grep -o 'href="binaries/clrmame_v[0-9][0-9][0-9]\.zip"' \
+            | grep -o 'binaries/clrmame_v[0-9][0-9][0-9]\.zip' \
+            | sort -r \
             | head -1)
 
-          NEW_VERSION=$(basename --suffix=.zip "$LATEST_FILE" | cut -d '_' -f 1)
-          echo "Latest CLRMamePro version: $NEW_VERSION"
+          NEW_VERSION=$(basename --suffix=.zip "$LATEST_FILE" | sed 's/clrmame_v//')
+          echo "Latest clrmame version: $NEW_VERSION"
           echo "new_version=$NEW_VERSION" >> "$GITHUB_OUTPUT"
 
-          # Check if we have a record of the last built version
           if [ -f .last_built_version ]; then
             LAST_VERSION=$(cat .last_built_version)
             echo "Last built version: $LAST_VERSION"
             if [ "$NEW_VERSION" = "$LAST_VERSION" ]; then
-              echo "No new CLRMamePro version. Skipping build."
+              echo "No new clrmame version. Skipping build."
               echo "should_build=false" >> "$GITHUB_OUTPUT"
             else
               echo "New version detected! Will build."
@@ -69,7 +69,7 @@ jobs:
     if: |
       github.event_name == 'push' ||
       github.event_name == 'workflow_dispatch' ||
-      github.event.schedule == '43 7 * * 1' ||
+      github.event.schedule == '23 7 * * 1' ||
       needs.check-for-update.outputs.should_build == 'true'
     permissions:
       contents: write
@@ -110,7 +110,6 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          # Build for amd64 only (Wine 64-bit; arm support would need additional work)
           platforms: linux/amd64
           # Always start fresh: a cached layer would keep old packages and an old app version
           pull: true
@@ -125,5 +124,5 @@ jobs:
           # Dated on every build; also keeps GitHub from disabling the schedule after 60 idle days
           date -u +%F > .last_build_date
           git add .last_built_version .last_build_date
-          git diff --staged --quiet || git commit -m "chore: record built CLRMamePro version ${{ needs.check-for-update.outputs.new_version }}"
+          git diff --staged --quiet || git commit -m "chore: record built clrmame version ${{ needs.check-for-update.outputs.new_version }}"
           git push
